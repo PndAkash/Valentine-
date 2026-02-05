@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will you be my Valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    background: linear-gradient(135deg, #fbc2eb, #f8cdda);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    width: 90%;
+    max-width: 340px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    z-index: 10;
+  }
+
+  h2 {
+    margin-bottom: 22px;
+  }
+
+  .buttons {
+    margin-top: 25px;
+    position: relative;
+    height: 70px;
+  }
+
+  button {
+    padding: 12px 26px;
+    font-size: 16px;
+    border-radius: 22px;
+    border: none;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    position: absolute;
+    background: #ddd;
+    left: 120px;
+  }
+
+  p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+  }
+
+  /* Hearts animation */
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp 3s linear forwards;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) scale(1.5);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Luffy, will you be my Valentine? 💖</h2>
+
+  <div class="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <p>“No” seems a bit shy 😈</p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+
+  function moveButton() {
+    const card = document.querySelector(".card");
+    const maxX = card.clientWidth - noBtn.clientWidth - 20;
+    const maxY = 40;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  // Desktop
+  noBtn.addEventListener("mouseover", moveButton);
+
+  // Mobile
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveButton();
+  });
+
+  // YES click
+  document.getElementById("yes").onclick = () => {
+    document.querySelector(".card").innerHTML = `
+      <h2>YAYYYY 💕🥰</h2>
+      <p>I knew it 😌</p>
+      <p>Happy Valentine’s 💖</p>
+    `;
+    startHearts();
+  };
+
+  function startHearts() {
+    for (let i = 0; i < 30; i++) {
+      setTimeout(createHeart, i * 100);
+    }
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }
+</script>
+
+</body>
+</html>
